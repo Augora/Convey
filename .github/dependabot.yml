@@ -1,15 +1,28 @@
 version: 2
+# Keep vulnerability alerts. A zero limit stops version PRs, while the
+# ignore rules exclude all versions from automatic security fixes.
 updates:
   - package-ecosystem: npm
-    directory: "/"
+    directories:
+      - "/"
+      - "/Types/Canonical"
     schedule:
       interval: weekly
       day: sunday
       time: "10:00"
       timezone: Europe/Paris
     open-pull-requests-limit: 0
-    reviewers:
-      - KevinBacas
+    ignore:
+      - dependency-name: "*"
+        versions: [">= 0"]
     assignees:
       - KevinBacas
     versioning-strategy: increase
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
+        versions: [">= 0"]
