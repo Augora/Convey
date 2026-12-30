@@ -7,7 +7,7 @@ updates:
       day: sunday
       time: "10:00"
       timezone: Europe/Paris
-    open-pull-requests-limit: 99
+    open-pull-requests-limit: 0
     reviewers:
       - KevinBacas
     assignees:
